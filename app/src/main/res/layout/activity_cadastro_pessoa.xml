@@ -10,6 +10,37 @@
         android:layout_height="wrap_content"
         android:text="Cadastro de Pessoas"
         android:textSize="24sp"
-        android:textStyle="bold" />
+        android:textStyle="bold"
+        android:layout_marginBottom="24dp" />
+
+    <AutoCompleteTextView
+        android:id="@+id/actvNomePessoa"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Digite o nome da pessoa"
+        android:inputType="textCapWords"
+        android:completionThreshold="1" />
+
+    <Button
+        android:id="@+id/btnCadastrarPessoa"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Cadastrar"
+        android:layout_marginTop="12dp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Participantes do rateio atual:"
+        android:textStyle="bold"
+        android:textSize="18sp"
+        android:layout_marginTop="32dp"
+        android:layout_marginBottom="8dp" />
+
+    <ListView
+        android:id="@+id/lvPessoasRateio"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
 
 </LinearLayout>
