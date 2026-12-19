@@ -10,6 +10,41 @@
         android:layout_height="wrap_content"
         android:text="Lançar Despesas"
         android:textSize="24sp"
-        android:textStyle="bold" />
+        android:textStyle="bold"
+        android:layout_marginBottom="24dp" />
+
+    <EditText
+        android:id="@+id/etValorDespesa"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Valor da despesa"
+        android:inputType="numberDecimal"
+        android:layout_marginBottom="16dp" />
+
+    <CheckBox
+        android:id="@+id/cbDespesaCompartilhada"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Despesa Compartilhada" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Quem pagou?"
+        android:textStyle="bold"
+        android:layout_marginTop="20dp"
+        android:layout_marginBottom="8dp" />
+
+    <Spinner
+        android:id="@+id/spQuemPaga"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <Button
+        android:id="@+id/btnAdicionarDespesa"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Adicionar Despesa"
+        android:layout_marginTop="24dp" />
 
 </LinearLayout>
