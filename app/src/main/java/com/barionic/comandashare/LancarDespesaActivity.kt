@@ -1,4 +1,3 @@
-
 package com.barionic.comandashare
 
 import android.os.Bundle

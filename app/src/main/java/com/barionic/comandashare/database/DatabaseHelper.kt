@@ -162,6 +162,64 @@ class DatabaseHelper(context: Context) :
         return resultado != -1L
     }
 
+    // Calcula quanto cada participante deve pagar
+    fun calcularRateio(): List<Pair<String, Double>> {
+        val resultado = mutableListOf<Pair<String, Double>>()
+        val db = readableDatabase
+
+        val pessoas = listarPessoasParaRatear()
+
+        if (pessoas.isEmpty()) {
+            return resultado
+        }
+
+        // Soma todas as despesas compartilhadas
+        val cursorCompartilhadas = db.rawQuery(
+            "SELECT COALESCE(SUM(valor), 0) FROM Despesas WHERE compartilhada = 1",
+            null
+        )
+
+        var totalCompartilhado = 0.0
+
+        cursorCompartilhadas.use {
+            if (it.moveToFirst()) {
+                totalCompartilhado = it.getDouble(0)
+            }
+        }
+
+        // Divide o total compartilhado entre todos
+        val valorPorPessoa = totalCompartilhado / pessoas.size
+
+        // Busca as despesas individuais de cada participante
+        val cursorIndividuais = db.rawQuery(
+            """
+            SELECT p.id, p.nome,
+                COALESCE(SUM(
+                    CASE WHEN d.compartilhada = 0
+                    THEN d.valor ELSE 0 END
+                ), 0) AS totalIndividual
+            FROM pessoaParaRatear p
+            LEFT JOIN Despesas d ON d.pessoaId = p.id
+            GROUP BY p.id, p.nome
+            ORDER BY p.nome
+            """.trimIndent(),
+            null
+        )
+
+        cursorIndividuais.use {
+            while (it.moveToNext()) {
+                val nome = it.getString(1)
+                val totalIndividual = it.getDouble(2)
+
+                val totalPessoa = valorPorPessoa + totalIndividual
+
+                resultado.add(Pair(nome, totalPessoa))
+            }
+        }
+
+        return resultado
+    }
+
     companion object {
         private const val DATABASE_NAME = "ComandaShare.db"
         private const val DATABASE_VERSION = 1
